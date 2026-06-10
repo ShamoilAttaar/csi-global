@@ -17,7 +17,6 @@ export default function EstimatorLayout({ children }: { children: React.ReactNod
         </span>
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Property Value Estimator</h1>
-          <p className="text-sm text-muted">Python · FastAPI backend → ML model</p>
         </div>
       </header>
       <SubNav items={TABS} />

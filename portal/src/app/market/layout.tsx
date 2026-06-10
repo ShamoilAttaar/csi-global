@@ -16,7 +16,6 @@ export default function MarketLayout({ children }: { children: React.ReactNode }
         </span>
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Property Market Analysis</h1>
-          <p className="text-sm text-muted">Java · Spring Boot backend → ML model</p>
         </div>
       </header>
       <SubNav items={TABS} />
