@@ -132,7 +132,7 @@ export function CompareClient() {
                     {chosen.map((c) => (
                       <TD key={c.id} className="text-right tabular-nums">
                         <span className="inline-flex items-center justify-end gap-1.5">
-                          {formatCurrency(c.price_per_sqft)}
+                          {formatCurrency(c.price_per_sqft, 1)}
                           {c.price_per_sqft === lowestPpsf && (
                             <Badge tone="neutral">Lowest</Badge>
                           )}

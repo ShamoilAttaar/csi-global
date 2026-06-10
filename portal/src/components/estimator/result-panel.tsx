@@ -40,7 +40,7 @@ export function ResultPanel({ result, history }: ResultPanelProps) {
           <span className="mt-1 inline-flex items-center gap-2 text-sm text-muted">
             <Badge tone="primary">
               <TrendingUp className="mr-1 h-3 w-3" />
-              {formatCurrency(result.price_per_sqft)} / sq ft
+              {formatCurrency(result.price_per_sqft, 1)} / sq ft
             </Badge>
             {result.label && <span>· {result.label}</span>}
           </span>

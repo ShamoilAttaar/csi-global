@@ -20,7 +20,7 @@ const COLUMNS: { key: SortField; label: string; render: (p: PropertyRow) => stri
   { key: "squareFootage", label: "Sq ft", render: (p) => formatNumber(p.squareFootage) },
   { key: "yearBuilt", label: "Year", render: (p) => String(p.yearBuilt) },
   { key: "schoolRating", label: "School", render: (p) => formatNumber(p.schoolRating, 1) },
-  { key: "pricePerSqft", label: "$/sq ft", render: (p) => formatCurrency(p.price / p.squareFootage) },
+  { key: "pricePerSqft", label: "$/sq ft", render: (p) => formatCurrency(p.price / p.squareFootage, 1) },
   { key: "price", label: "Price", render: (p) => formatCurrency(p.price) },
 ];
 

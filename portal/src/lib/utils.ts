@@ -6,12 +6,14 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-/** Format a number as USD currency with no decimals. */
-export function formatCurrency(value: number): string {
+/** Format a number as USD currency. Defaults to whole dollars; pass
+ *  `fractionDigits` (e.g. 1) for finer values like price per square foot. */
+export function formatCurrency(value: number, fractionDigits = 0): string {
   return new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
-    maximumFractionDigits: 0,
+    minimumFractionDigits: fractionDigits,
+    maximumFractionDigits: fractionDigits,
   }).format(value);
 }
 

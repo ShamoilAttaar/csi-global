@@ -78,7 +78,7 @@ export function WhatIfTool() {
                   {formatCurrency(result.predictedPrice)}
                 </span>
                 <div className="mt-2 flex flex-wrap items-center gap-2">
-                  <Badge tone="primary">{formatCurrency(result.pricePerSqft)} / sq ft</Badge>
+                  <Badge tone="primary">{formatCurrency(result.pricePerSqft, 1)} / sq ft</Badge>
                   <Badge tone={above ? "success" : "danger"}>
                     {above ? (
                       <TrendingUp className="mr-1 h-3 w-3" />

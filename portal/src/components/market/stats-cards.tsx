@@ -8,7 +8,7 @@ export function StatsCards({ stats }: { stats: MarketStats }) {
     { label: "Properties", value: formatNumber(stats.count) },
     { label: "Average price", value: formatCurrency(stats.avgPrice) },
     { label: "Median price", value: formatCurrency(stats.medianPrice) },
-    { label: "Avg $/sq ft", value: formatCurrency(stats.avgPricePerSqft) },
+    { label: "Avg $/sq ft", value: formatCurrency(stats.avgPricePerSqft, 1) },
     { label: "Price range", value: `${formatCurrency(stats.minPrice)} – ${formatCurrency(stats.maxPrice)}` },
     { label: "Avg size", value: `${formatNumber(stats.avgSquareFootage)} sq ft` },
     { label: "Avg year built", value: formatNumber(stats.avgYearBuilt) },
