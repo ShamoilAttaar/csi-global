@@ -38,7 +38,6 @@ export const HISTORY_MAX_ENTRIES = 50;
 export const BRAND = {
   name: "Property Portal",
   tagline: "ML-powered housing analytics",
-  footer: "Property Portal · ML-powered housing analytics",
 } as const;
 
 export interface NavItem {

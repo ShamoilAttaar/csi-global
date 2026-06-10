@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Cpu } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { HEALTH_CHECKS, HEALTH_TIMEOUT_MS, PORTAL_APPS } from "@/lib/constants";
@@ -27,9 +27,6 @@ export default async function HomePage() {
   return (
     <div className="flex flex-col gap-10">
       <section className="animate-fade-in-up">
-        <Badge tone="primary" className="mb-3">
-          <Cpu className="mr-1 h-3 w-3" /> Powered by scikit-learn
-        </Badge>
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
           Housing intelligence, two ways
         </h1>
