@@ -11,6 +11,9 @@ export function ThemeToggle() {
     const stored = localStorage.getItem("theme");
     const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
     const initial = stored === "dark" || (!stored && prefersDark) ? "dark" : "light";
+    // Mount-time sync from external sources (localStorage / OS preference) into
+    // React state; the documented valid use of setState in an effect.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setTheme(initial);
     document.documentElement.classList.toggle("dark", initial === "dark");
   }, []);

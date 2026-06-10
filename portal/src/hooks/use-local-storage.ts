@@ -11,6 +11,9 @@ export function useLocalStorage<T>(key: string, initialValue: T) {
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
+    // Hydrate from localStorage on mount — reading an external store into React
+    // state, the documented valid use of setState in an effect.
+    /* eslint-disable react-hooks/set-state-in-effect */
     try {
       const stored = window.localStorage.getItem(key);
       if (stored !== null) setValue(JSON.parse(stored) as T);
@@ -18,6 +21,7 @@ export function useLocalStorage<T>(key: string, initialValue: T) {
       /* ignore malformed storage */
     }
     setHydrated(true);
+    /* eslint-enable react-hooks/set-state-in-effect */
   }, [key]);
 
   const set = useCallback(

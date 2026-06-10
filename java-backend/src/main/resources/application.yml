@@ -1,0 +1,30 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: market-analysis
+  cache:
+    type: caffeine
+    cache-names:
+      - marketStats
+      - segments
+      - distribution
+      - predictions
+    caffeine:
+      spec: maximumSize=500,expireAfterWrite=10m
+
+# Base URL of the Task 1 ML API. Overridden in docker-compose to the service name.
+ml:
+  api:
+    url: ${ML_API_URL:http://localhost:8000}
+
+# Path to the housing dataset CSV (classpath by default; file path in container).
+dataset:
+  path: ${DATASET_PATH:classpath:house_price_dataset.csv}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

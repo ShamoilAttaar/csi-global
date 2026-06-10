@@ -74,6 +74,56 @@ export interface ModelInfo {
   trained_at: string;
 }
 
+/* ---------- App 2: Property Market Analysis (Java backend) ---------- */
+
+export interface MarketStats {
+  count: number;
+  avgPrice: number;
+  medianPrice: number;
+  minPrice: number;
+  maxPrice: number;
+  avgPricePerSqft: number;
+  avgSquareFootage: number;
+  avgYearBuilt: number;
+  avgSchoolRating: number;
+}
+
+export interface SegmentStats {
+  segment: string;
+  count: number;
+  avgPrice: number;
+  avgPricePerSqft: number;
+  avgSquareFootage: number;
+}
+
+export interface PriceBucket {
+  label: string;
+  rangeStart: number;
+  rangeEnd: number;
+  count: number;
+}
+
+export interface PropertyRow {
+  id: number;
+  squareFootage: number;
+  bedrooms: number;
+  bathrooms: number;
+  yearBuilt: number;
+  lotSize: number;
+  distanceToCityCenter: number;
+  schoolRating: number;
+  price: number;
+}
+
+export interface WhatIfResult {
+  predictedPrice: number;
+  pricePerSqft: number;
+  comparedSegment: string;
+  segmentAvgPrice: number;
+  differenceFromSegmentAvg: number;
+  percentDifference: number;
+}
+
 /** Display metadata for each feature: label, units, sensible input step. */
 export const FEATURE_META: Record<
   keyof HouseFeatures,
