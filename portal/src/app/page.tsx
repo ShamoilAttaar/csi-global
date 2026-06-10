@@ -1,29 +1,9 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { HEALTH_CHECKS, HEALTH_TIMEOUT_MS, PORTAL_APPS } from "@/lib/constants";
+import { PORTAL_APPS } from "@/lib/constants";
 
-/** Server Component: checks backend health on the server for the status row. */
-async function getServiceHealth() {
-  return Promise.all(
-    HEALTH_CHECKS.map(async (c) => {
-      try {
-        const res = await fetch(c.url, {
-          cache: "no-store",
-          signal: AbortSignal.timeout(HEALTH_TIMEOUT_MS),
-        });
-        return { ...c, ok: res.ok };
-      } catch {
-        return { ...c, ok: false };
-      }
-    }),
-  );
-}
-
-export default async function HomePage() {
-  const health = await getServiceHealth();
-
+export default function HomePage() {
   return (
     <div className="flex flex-col gap-10">
       <section className="animate-fade-in-up">
@@ -41,12 +21,9 @@ export default async function HomePage() {
           <Link key={app.href} href={app.href} className="group">
             <Card className="h-full transition-shadow group-hover:shadow-md">
               <CardContent className="flex h-full flex-col gap-4">
-                <div className="flex items-center justify-between">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                    <app.icon className="h-6 w-6" />
-                  </span>
-                  <Badge tone="neutral">{app.backend}</Badge>
-                </div>
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <app.icon className="h-6 w-6" />
+                </span>
                 <div>
                   <h2 className="text-xl font-semibold">{app.title}</h2>
                   <p className="mt-2 text-sm text-muted">{app.description}</p>
@@ -59,24 +36,6 @@ export default async function HomePage() {
             </Card>
           </Link>
         ))}
-      </section>
-
-      <section>
-        <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-muted">
-          System status
-        </h2>
-        <Card>
-          <CardContent className="flex flex-col gap-3 py-4">
-            {health.map((s) => (
-              <div key={s.name} className="flex items-center justify-between text-sm">
-                <span>{s.name}</span>
-                <Badge tone={s.ok ? "success" : "danger"}>
-                  {s.ok ? "● Online" : "● Offline"}
-                </Badge>
-              </div>
-            ))}
-          </CardContent>
-        </Card>
       </section>
     </div>
   );

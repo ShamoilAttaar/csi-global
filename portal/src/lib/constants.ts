@@ -7,6 +7,7 @@ import {
   Home,
   Calculator,
   BarChart3,
+  Activity,
   type LucideIcon,
 } from "lucide-react";
 import { config } from "@/lib/config";
@@ -19,6 +20,7 @@ export const ROUTES = {
   estimatorCompare: "/estimator/compare",
   market: "/market",
   marketWhatIf: "/market/what-if",
+  status: "/status",
 } as const;
 
 /** Internal Next.js Route Handler paths the client fetches from. */
@@ -51,13 +53,13 @@ export const NAV_ITEMS: NavItem[] = [
   { href: ROUTES.home, label: "Home", icon: Home, exact: true },
   { href: ROUTES.estimator, label: "Property Estimator", icon: Calculator },
   { href: ROUTES.market, label: "Market Analysis", icon: BarChart3 },
+  { href: ROUTES.status, label: "Status", icon: Activity },
 ];
 
 export interface PortalApp {
   href: string;
   icon: LucideIcon;
   title: string;
-  backend: string;
   description: string;
 }
 
@@ -66,7 +68,6 @@ export const PORTAL_APPS: PortalApp[] = [
     href: ROUTES.estimator,
     icon: Calculator,
     title: "Property Value Estimator",
-    backend: "Python · FastAPI",
     description:
       "Enter property details to predict a price. Compare multiple properties, visualise results, and keep a history of your estimates.",
   },
@@ -74,7 +75,6 @@ export const PORTAL_APPS: PortalApp[] = [
     href: ROUTES.market,
     icon: BarChart3,
     title: "Property Market Analysis",
-    backend: "Java · Spring Boot",
     description:
       "Explore aggregate market statistics, filter by segment, run what-if scenarios against the model, and export reports as CSV or PDF.",
   },
