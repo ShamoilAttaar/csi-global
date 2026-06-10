@@ -5,37 +5,21 @@ import { z } from "zod";
  * source of truth for client-side form validation AND server-side request
  * validation in the Route Handlers.
  */
+// Friendly message for empty inputs: with `valueAsNumber`, an empty field
+// becomes NaN, which fails this type check and surfaces "Required".
+const num = () => z.number({ message: "Required" });
+
 export const houseFeaturesSchema = z.object({
-  square_footage: z.coerce
-    .number({ message: "Required" })
-    .positive("Must be greater than 0")
-    .max(100_000, "Unrealistically large"),
-  bedrooms: z.coerce
-    .number({ message: "Required" })
-    .int("Must be a whole number")
-    .min(0, "Cannot be negative")
-    .max(20, "Too many bedrooms"),
-  bathrooms: z.coerce
-    .number({ message: "Required" })
-    .min(0, "Cannot be negative")
-    .max(20, "Too many bathrooms"),
-  year_built: z.coerce
-    .number({ message: "Required" })
+  square_footage: num().positive("Must be greater than 0").max(100_000, "Unrealistically large"),
+  bedrooms: num().int("Must be a whole number").min(0, "Cannot be negative").max(20, "Too many bedrooms"),
+  bathrooms: num().min(0, "Cannot be negative").max(20, "Too many bathrooms"),
+  year_built: num()
     .int("Must be a whole number")
     .min(1800, "Year too early")
     .max(2100, "Year too far in the future"),
-  lot_size: z.coerce
-    .number({ message: "Required" })
-    .positive("Must be greater than 0")
-    .max(1_000_000, "Unrealistically large"),
-  distance_to_city_center: z.coerce
-    .number({ message: "Required" })
-    .min(0, "Cannot be negative")
-    .max(500, "Too far"),
-  school_rating: z.coerce
-    .number({ message: "Required" })
-    .min(0, "Min is 0")
-    .max(10, "Max is 10"),
+  lot_size: num().positive("Must be greater than 0").max(1_000_000, "Unrealistically large"),
+  distance_to_city_center: num().min(0, "Cannot be negative").max(500, "Too far"),
+  school_rating: num().min(0, "Min is 0").max(10, "Max is 10"),
 });
 
 export type HouseFeatures = z.infer<typeof houseFeaturesSchema>;
@@ -44,14 +28,28 @@ export const batchPredictSchema = z.object({
   houses: z.array(houseFeaturesSchema).min(1).max(1000),
 });
 
-export interface PredictionResult {
-  predicted_price: number;
+/** Estimate request adds an optional human-friendly label to the features. */
+export const estimateInputSchema = houseFeaturesSchema.extend({
+  label: z.string().trim().max(80).optional(),
+});
+export type EstimateInput = z.infer<typeof estimateInputSchema>;
+
+export interface EstimateResult {
+  label: string | null;
+  estimated_price: number;
+  price_per_sqft: number;
   features: HouseFeatures;
 }
 
-export interface PredictResponse {
-  predictions: PredictionResult[];
+export interface BatchEstimateResponse {
+  results: EstimateResult[];
   count: number;
+}
+
+/** A stored history entry: an estimate result plus when it was made. */
+export interface HistoryEntry extends EstimateResult {
+  id: string;
+  createdAt: number;
 }
 
 export interface CoefficientInfo {

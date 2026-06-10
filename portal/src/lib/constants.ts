@@ -21,6 +21,20 @@ export const ROUTES = {
   marketWhatIf: "/market/what-if",
 } as const;
 
+/** Internal Next.js Route Handler paths the client fetches from. */
+export const API_PATHS = {
+  estimate: "/api/estimator/estimate",
+  estimateBatch: "/api/estimator/estimate/batch",
+  estimatorModelInfo: "/api/estimator/model-info",
+  marketStats: "/api/market/stats",
+  marketProperties: "/api/market/properties",
+  marketWhatIf: "/api/market/what-if",
+} as const;
+
+/** localStorage key for the estimate history feature. */
+export const HISTORY_STORAGE_KEY = "estimator.history.v1";
+export const HISTORY_MAX_ENTRIES = 50;
+
 export const BRAND = {
   name: "Property Portal",
   tagline: "ML-powered housing analytics",
