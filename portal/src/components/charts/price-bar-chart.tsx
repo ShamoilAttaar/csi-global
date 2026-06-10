@@ -53,6 +53,8 @@ export function PriceBarChart({ data, height = 280 }: { data: PriceDatum[]; heig
             color: "var(--color-foreground)",
             fontSize: 13,
           }}
+          labelStyle={{ color: "var(--color-foreground)" }}
+          itemStyle={{ color: "var(--color-foreground)" }}
           formatter={(value) => [formatCurrency(Number(value)), "Estimated price"]}
         />
         <Bar dataKey="price" radius={[6, 6, 0, 0]} maxBarSize={64}>

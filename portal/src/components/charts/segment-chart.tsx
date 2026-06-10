@@ -51,6 +51,8 @@ export function SegmentChart({ data }: { data: SegmentStats[] }) {
             color: "var(--color-foreground)",
             fontSize: 13,
           }}
+          labelStyle={{ color: "var(--color-foreground)" }}
+          itemStyle={{ color: "var(--color-foreground)" }}
           formatter={(value, name) => [formatCurrency(Number(value)), String(name)]}
         />
         <Legend wrapperStyle={{ fontSize: 12 }} />

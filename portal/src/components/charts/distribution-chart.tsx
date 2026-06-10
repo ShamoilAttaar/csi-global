@@ -34,6 +34,8 @@ export function DistributionChart({ data }: { data: PriceBucket[] }) {
             color: "var(--color-foreground)",
             fontSize: 13,
           }}
+          labelStyle={{ color: "var(--color-foreground)" }}
+          itemStyle={{ color: "var(--color-foreground)" }}
           formatter={(value) => [`${value} properties`, "Count"]}
         />
         <Bar dataKey="count" fill="var(--color-primary)" radius={[6, 6, 0, 0]} />
