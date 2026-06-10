@@ -15,15 +15,19 @@ interface ResultPanelProps {
 }
 
 export function ResultPanel({ result, history }: ResultPanelProps) {
-  // Chart this estimate alongside up to 5 recent ones for visual context.
-  const recent = history.slice(0, 5).reverse();
-  const chartData: PriceDatum[] = [
-    ...recent.map((h) => ({
-      name: h.label || new Date(h.createdAt).toLocaleDateString(),
-      price: h.estimated_price,
-    })),
-    { name: result.label || "This estimate", price: result.estimated_price, highlight: true },
-  ];
+  // The current estimate is already the newest entry in `history` (it's saved
+  // on submit), so chart straight from history — taking the 6 most recent and
+  // highlighting the newest — to avoid double-counting this estimate.
+  const recent = history.slice(0, 6).reverse();
+  const chartData: PriceDatum[] =
+    recent.length > 0
+      ? recent.map((h, i) => ({
+          name: h.label || new Date(h.createdAt).toLocaleDateString(),
+          price: h.estimated_price,
+          highlight: i === recent.length - 1,
+        }))
+      : // Fallback if history hasn't committed yet: just this estimate.
+        [{ name: result.label || "This estimate", price: result.estimated_price, highlight: true }];
 
   return (
     <div className="flex flex-col gap-6 animate-fade-in-up">
