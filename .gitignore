@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+*.joblib
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+npm-debug.log*
+yarn-error.log*
+.env*.local
+
+# Java / Maven
+target/
+*.class
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/
