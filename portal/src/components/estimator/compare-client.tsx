@@ -48,10 +48,10 @@ export function CompareClient() {
     });
   }
 
-  // Cheapest price-per-sqft = best value; highlight it.
-  const bestPpsf = chosen.length
-    ? Math.min(...chosen.map((c) => c.price_per_sqft))
-    : 0;
+  // Plain, factual markers — only meaningful when comparing 2+ properties.
+  const showMarkers = chosen.length >= 2;
+  const lowestPrice = showMarkers ? Math.min(...chosen.map((c) => c.estimated_price)) : null;
+  const lowestPpsf = showMarkers ? Math.min(...chosen.map((c) => c.price_per_sqft)) : null;
 
   const chartData: PriceDatum[] = chosen.map((c) => ({
     name: c.label || new Date(c.createdAt).toLocaleDateString(),
@@ -118,7 +118,12 @@ export function CompareClient() {
                     <TD className="font-medium">Estimated price</TD>
                     {chosen.map((c) => (
                       <TD key={c.id} className="text-right font-semibold tabular-nums">
-                        {formatCurrency(c.estimated_price)}
+                        <span className="inline-flex items-center justify-end gap-1.5">
+                          {formatCurrency(c.estimated_price)}
+                          {c.estimated_price === lowestPrice && (
+                            <Badge tone="neutral">Lowest</Badge>
+                          )}
+                        </span>
                       </TD>
                     ))}
                   </TR>
@@ -126,10 +131,10 @@ export function CompareClient() {
                     <TD className="font-medium">Price / sq ft</TD>
                     {chosen.map((c) => (
                       <TD key={c.id} className="text-right tabular-nums">
-                        <span className="inline-flex items-center gap-1.5">
+                        <span className="inline-flex items-center justify-end gap-1.5">
                           {formatCurrency(c.price_per_sqft)}
-                          {c.price_per_sqft === bestPpsf && (
-                            <Badge tone="success">Best value</Badge>
+                          {c.price_per_sqft === lowestPpsf && (
+                            <Badge tone="neutral">Lowest</Badge>
                           )}
                         </span>
                       </TD>
